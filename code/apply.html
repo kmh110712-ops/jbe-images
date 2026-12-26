@@ -116,7 +116,7 @@
   <button type="submit" class="btn btn-primary submit" id="jbeSubmit">신청서 제출하기</button>
 </form>
 <div class="done" id="jbeDone"><div style="font-size:52px">✅</div><h2>신청이 접수되었습니다</h2>
-  <p>담당자가 확인 후 연락드리겠습니다. 급한 문의는 010-2911-0637로 연락 주세요.</p></div>
+  <p>담당자가 확인 후 연락드리겠습니다. 급한 문의는 063-905-8600로 연락 주세요.</p></div>
 </div>
 
 <script>
@@ -205,7 +205,7 @@
     var btn = $('jbeSubmit'); btn.disabled = true; btn.textContent = '제출 중...';
     fetch(SCRIPT_URL, {method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify(data)})
       .then(function(){ form.style.display = 'none'; $('jbeDone').style.display = 'block'; window.scrollTo(0, $('jbeApply').offsetTop); })
-      .catch(function(){ btn.disabled = false; btn.textContent = '신청서 제출하기'; err.textContent = '제출에 실패했습니다. 잠시 후 다시 시도하거나 010-2911-0637로 연락 주세요.'; err.style.display = 'block'; });
+      .catch(function(){ btn.disabled = false; btn.textContent = '신청서 제출하기'; err.textContent = '제출에 실패했습니다. 잠시 후 다시 시도하거나 063-905-8600로 연락 주세요.'; err.style.display = 'block'; });
   };
 })();
 </script>

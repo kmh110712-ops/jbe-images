@@ -131,7 +131,7 @@
       (p.b.length ? '<h4>차시별 체험 내용</h4><div class="tabs">' + tabs + '</div><div class="sess" id="jbeSess">' + esc(p.b[0][1]) + '</div>' : '') +
       (p.a.length ? '<h4>세부 활동</h4><ul>' + p.a.map(function(a){ return '<li>' + esc(a) + '</li>'; }).join('') + '</ul>' : '') +
       '<div class="actions"><a class="btn btn-primary" href="' + APPLY_URL + '?program=' + p.id + '">이 프로그램으로 신청하기</a>' +
-      '<a class="btn btn-navy" href="tel:01029110637">체험비 문의</a></div></div>';
+      '<a class="btn btn-navy" href="tel:0639058600">체험비 문의</a></div></div>';
     [].forEach.call($('jbeBox').querySelectorAll('.tab'), function(t){
       t.onclick = function(){
         [].forEach.call($('jbeBox').querySelectorAll('.tab'), function(x){ x.classList.remove('on'); });
