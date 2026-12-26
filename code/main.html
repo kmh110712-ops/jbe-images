@@ -1,0 +1,204 @@
+<!-- JBE전북교육 | 메인 페이지 코드 위젯 -->
+<div class="jbe jbe-main">
+<style>
+.jbe{--navy:#1F3A5F;--blue:#2E75B6;--light:#E8F0F8;--gray:#F4F6F8;--line:#D5DEE8;--ink:#1F2933;--sub:#5B6573;--accent:#F2A93B;font-family:'Pretendard','Noto Sans KR','맑은 고딕',sans-serif;color:var(--ink);line-height:1.6;word-break:keep-all;box-sizing:border-box}
+.jbe *,.jbe *::before,.jbe *::after{box-sizing:border-box}
+.jbe a{color:inherit;text-decoration:none}
+.jbe .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.jbe .btn{display:inline-block;padding:13px 26px;border-radius:999px;font-weight:700;font-size:16px;cursor:pointer;border:2px solid transparent;transition:.2s}
+.jbe .btn-primary{background:var(--accent);color:#1F2933}
+.jbe .btn-primary:hover{filter:brightness(1.05);transform:translateY(-1px)}
+.jbe .btn-ghost{border-color:#fff;color:#fff}
+.jbe .btn-ghost:hover{background:rgba(255,255,255,.12)}
+.jbe .btn-navy{background:var(--navy);color:#fff}
+.jbe .sec{padding:72px 0}
+.jbe .sec-title{font-size:30px;font-weight:800;color:var(--navy);margin:0 0 8px;letter-spacing:-.5px}
+.jbe .sec-sub{color:var(--sub);margin:0 0 36px;font-size:16px}
+.jbe .tag{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--light);color:var(--blue)}
+@media(max-width:720px){.jbe .sec{padding:48px 0}.jbe .sec-title{font-size:24px}}
+
+.jbe-main .hero{background:linear-gradient(135deg,#1F3A5F 0%,#2E75B6 100%);color:#fff;padding:96px 0 88px;position:relative;overflow:hidden}
+.jbe-main .hero::after{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;background:rgba(255,255,255,.07)}
+.jbe-main .hero-logo{display:block;height:64px;width:auto;margin-bottom:28px;cursor:default}
+@media(max-width:560px){.jbe-main .hero-logo{height:44px}}
+.jbe-main .hero .kicker{display:inline-block;font-size:14px;font-weight:700;letter-spacing:1px;background:rgba(255,255,255,.15);padding:6px 14px;border-radius:999px;margin-bottom:20px}
+.jbe-main .hero h1{font-size:46px;line-height:1.25;margin:0 0 16px;font-weight:800;letter-spacing:-1px}
+.jbe-main .hero p{font-size:18px;opacity:.92;margin:0 0 32px;max-width:620px}
+.jbe-main .hero .btns{display:flex;gap:12px;flex-wrap:wrap}
+.jbe-main .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:-44px;position:relative;z-index:2}
+.jbe-main .stat{background:#fff;border-radius:16px;padding:24px 20px;text-align:center;box-shadow:0 8px 24px rgba(31,58,95,.12)}
+.jbe-main .stat b{display:block;font-size:34px;color:var(--blue);font-weight:800;line-height:1.2}
+.jbe-main .stat span{color:var(--sub);font-size:14px}
+.jbe-main .trust{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.jbe-main .t-card{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
+.jbe-main .t-card img{width:100%;height:180px;object-fit:cover;cursor:zoom-in;background:var(--gray)}
+.jbe-main .t-card img.doc{object-position:top}
+.jbe-main .t-photo{position:relative}
+.jbe-main .t-card img.markimg{object-fit:contain;background:#fff;padding:18px}
+.jbe-main .t-card img.mark{position:absolute;right:10px;bottom:10px;width:72px;height:72px;object-fit:contain;background:#fff;border-radius:50%;padding:6px;box-shadow:0 2px 8px rgba(0,0,0,.2);cursor:default}
+.jbe-main .t-link{display:inline-block;margin-top:8px;font-size:13px;font-weight:700;color:var(--blue)}
+.jbe-main .t-txt{padding:16px 18px 18px}
+.jbe-main .t-txt b{display:block;color:var(--navy);font-size:17px;margin:8px 0 2px}
+.jbe-main .t-txt > span:not(.tag){font-size:13px;color:var(--sub)}
+.jbe-main .t-plain{justify-content:center;align-items:flex-start;padding:22px 4px 4px;background:var(--gray);border:none}
+.jbe-main .t-badge{width:56px;height:56px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:26px;margin:0 18px}
+.jbe-main .lb{position:fixed;inset:0;background:rgba(0,0,0,.8);display:none;align-items:center;justify-content:center;z-index:99999;padding:20px;cursor:zoom-out}
+.jbe-main .lb.open{display:flex}
+.jbe-main .lb img{max-width:100%;max-height:92vh;border-radius:8px}
+@media(max-width:900px){.jbe-main .trust{grid-template-columns:1fr}}
+.jbe-main .feat{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.jbe-main .feat div{background:var(--gray);border-radius:16px;padding:26px 22px}
+.jbe-main .feat i{font-style:normal;font-size:28px}
+.jbe-main .feat h3{margin:10px 0 6px;font-size:18px;color:var(--navy)}
+.jbe-main .feat p{margin:0;color:var(--sub);font-size:15px}
+.jbe-main .cats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.jbe-main .cat{border:1px solid var(--line);border-radius:14px;padding:22px 18px;transition:.2s;background:#fff;display:block}
+.jbe-main .cat:hover{border-color:var(--blue);box-shadow:0 6px 18px rgba(46,117,182,.15);transform:translateY(-2px)}
+.jbe-main .cat i{font-style:normal;font-size:26px}
+.jbe-main .cat h3{margin:8px 0 2px;font-size:17px;color:var(--navy)}
+.jbe-main .cat span{font-size:13px;color:var(--sub)}
+.jbe-main .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;counter-reset:st}
+.jbe-main .step{background:#fff;border-radius:16px;padding:24px 20px;border-top:4px solid var(--blue);box-shadow:0 4px 14px rgba(0,0,0,.05)}
+.jbe-main .step::before{counter-increment:st;content:"STEP " counter(st);font-size:12px;font-weight:800;color:var(--blue)}
+.jbe-main .step h3{margin:6px 0 6px;font-size:18px;color:var(--navy)}
+.jbe-main .step p{margin:0;font-size:14px;color:var(--sub)}
+.jbe-main .bg-gray{background:var(--gray)}
+.jbe-main .chart{display:flex;align-items:flex-end;gap:10px;height:220px;padding:0 4px;border-bottom:2px solid var(--line)}
+.jbe-main .bar{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.jbe-main .bar div{width:100%;max-width:56px;background:var(--light);border-radius:8px 8px 0 0}
+.jbe-main .bar.hi div{background:var(--blue)}
+.jbe-main .bar b{font-size:13px;color:var(--navy);margin-bottom:4px}
+.jbe-main .years{display:flex;gap:10px;padding:6px 4px 0}
+.jbe-main .years span{flex:1;text-align:center;font-size:12px;color:var(--sub)}
+.jbe-main .sister{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;border:2px solid var(--light);background:linear-gradient(90deg,#FFF8EC,#fff);border-radius:18px;padding:24px 28px;transition:.2s}
+.jbe-main .sister:hover{border-color:var(--accent)}
+.jbe-main .sister b{display:block;font-size:20px;color:var(--navy);margin:8px 0 2px}
+.jbe-main .sister span:not(.tag){color:var(--sub);font-size:14px}
+.jbe-main .sister em{font-style:normal;font-weight:800;color:var(--navy);background:var(--accent);padding:10px 18px;border-radius:999px;white-space:nowrap}
+.jbe-main .cta{background:var(--navy);color:#fff;border-radius:20px;padding:44px 36px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.jbe-main .cta h2{margin:0 0 6px;font-size:26px}
+.jbe-main .cta p{margin:0;opacity:.85}
+@media(max-width:900px){.jbe-main .cats{grid-template-columns:repeat(2,1fr)}.jbe-main .feat{grid-template-columns:1fr}.jbe-main .steps{grid-template-columns:repeat(2,1fr)}.jbe-main .stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.jbe-main .hero h1{font-size:32px}.jbe-main .hero{padding:64px 0 80px}.jbe-main .stat b{font-size:26px}.jbe-main .years span:nth-child(odd),.jbe-main .bar:nth-child(odd) b{visibility:hidden}}
+</style>
+
+<section class="hero"><div class="wrap">
+  <img class="hero-logo" data-img="logo_white.png" alt="JBE전북교육">
+  <span class="kicker">속도보다 방향이다</span>
+  <h1>학교로 찾아가는<br>진로·직업체험</h1>
+  <p>초·중·고 학생이 교실에서 직접 만들고 실험하며 직업을 경험합니다. 1인 1키트 실습 중심의 94개 프로그램을 학교 일정에 맞춰 운영합니다.</p>
+  <div class="btns"><a class="btn btn-primary" data-link="programs">프로그램 둘러보기</a><a class="btn btn-ghost" data-link="apply">체험 신청하기</a></div>
+</div></section>
+
+<div class="wrap"><div class="stats">
+  <div class="stat"><b>94개</b><span>운영 프로그램</span></div>
+  <div class="stat"><b>587회</b><span>2025년 운영</span></div>
+  <div class="stat"><b>2,406회</b><span>2016~2025 누적 운영</span></div>
+  <div class="stat"><b>298곳</b><span>최근 3년 운영 기관</span></div>
+</div></div>
+
+<section class="sec" style="padding-bottom:0"><div class="wrap">
+  <div class="trust">
+    <div class="t-card"><div class="t-photo"><img class="markimg" data-img="mark_ggoomgil.png" data-full="cert_edu.jpg" alt="교육기부 진로체험 인증마크" title="눌러서 인증 현판 보기"></div><div class="t-txt"><span class="tag">교육부 인증</span><b>교육기부 진로체험 인증기관</b><span>인증기간 2025.12.24. ~ 2028.12.23.</span><a class="t-link" href="https://www.ggoomgil.go.kr/" target="_blank" rel="noopener">꿈길에서 확인하기 →</a></div></div>
+    <div class="t-card"><img data-img="mou_saeil.jpg" alt="전북여성새로일하기센터 협약서" class="doc"><div class="t-txt"><span class="tag">업무협약</span><b>전북여성새로일하기센터</b><span>전북여성가족재단 · 여성가족부·고용노동부 지정<br>협약기간 2024.10.21. ~ 2027.10.20.</span></div></div>
+    <div class="t-card t-plain"><div class="t-badge">🏫</div><div class="t-txt"><span class="tag">운영 실적</span><b>2011년부터 전북 학교와 함께</b><span>최근 3년 초·중·고·특수학교 등 298곳 운영</span></div></div>
+  </div>
+  <div class="lb" id="jbeLb"><img alt=""></div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <h2 class="sec-title">왜 JBE전북교육인가요?</h2>
+  <p class="sec-sub">학교 담당 선생님이 준비할 것은 교실뿐입니다.</p>
+  <div class="feat">
+    <div><i>🧰</i><h3>1인 1키트 실습</h3><p>대부분 프로그램이 1인 1키트로 구성되어 모든 학생이 직접 실습합니다.</p></div>
+    <div><i>🏫</i><h3>여러 반 동시 운영</h3><p>다양한 주제로 학년 전체 여러 학급을 같은 시간에 운영할 수 있습니다.</p></div>
+    <div><i>📘</i><h3>워크북·후속 과제</h3><p>주제별 워크북을 제공하고, 관심 학생에게 후속 탐색 과제를 안내합니다.</p></div>
+    <div><i>🧭</i><h3>연관 직업 탐색</h3><p>체험 주제와 연결된 여러 직업을 함께 탐색하는 시간을 포함합니다.</p></div>
+    <div><i>🏕️</i><h3>맞춤형 캠프</h3><p>진로·비전·리더십·자기주도학습·인성 등 학교 요구에 맞춰 설계합니다.</p></div>
+    <div><i>📝</i><h3>계획서·결과보고서 제공</h3><p>신청 내용으로 운영계획서를, 수업 후에는 사진이 담긴 결과보고서를 드립니다.</p></div>
+  </div>
+</div></section>
+
+<section class="sec bg-gray"><div class="wrap">
+  <h2 class="sec-title">분야별 프로그램</h2>
+  <p class="sec-sub">관심 분야를 눌러 프로그램을 확인하세요. 모든 프로그램은 초·중·고 신청 가능, 2~3차시 운영입니다.</p>
+  <div class="cats">
+    <a class="cat" data-cat="ESD 지속가능발전교육"><i>🌱</i><h3>ESD 지속가능발전</h3><span>공정무역가, 기후행동가</span></a>
+    <a class="cat" data-cat="4차산업·AI·공학"><i>🤖</i><h3>4차산업·AI·공학</h3><span>AI웹툰, 로봇공학, 드론</span></a>
+    <a class="cat" data-cat="의학·바이오"><i>🩺</i><h3>의학·바이오</h3><span>의사, 약사, 외과의</span></a>
+    <a class="cat" data-cat="ART·공예·디자인"><i>🎨</i><h3>ART·공예·디자인</h3><span>조명아티스트, 레진아트</span></a>
+    <a class="cat" data-cat="다양한 직업"><i>🔍</i><h3>다양한 직업</h3><span>과학수사, 바리스타, 건축가</span></a>
+    <a class="cat" data-cat="캠프"><i>🏕️</i><h3>캠프</h3><span>AI진로, 비전, 고교학점제</span></a>
+    <a class="cat" data-cat="기타·연수"><i>🤝</i><h3>기타·연수</h3><span>다문화, 진로박람회, 연수</span></a>
+    <a class="cat" data-cat=""><i>📚</i><h3>전체 보기</h3><span>94개 프로그램 한눈에</span></a>
+  </div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <h2 class="sec-title">신청부터 결과보고서까지</h2>
+  <p class="sec-sub">홈페이지 신청 한 번이면 나머지는 저희가 준비합니다.</p>
+  <div class="steps">
+    <div class="step"><h3>홈페이지 신청</h3><p>날짜·시간과 학급별 프로그램을 선택해 신청합니다.</p></div>
+    <div class="step"><h3>운영계획서 발송</h3><p>신청 내용으로 작성한 운영계획서를 보내드립니다.</p></div>
+    <div class="step"><h3>찾아가는 수업</h3><p>전문 강사가 교구를 가지고 학교로 찾아갑니다.</p></div>
+    <div class="step"><h3>결과보고서 제출</h3><p>활동 사진이 담긴 결과보고서를 한글 파일로 드립니다.</p></div>
+  </div>
+</div></section>
+
+<section class="sec bg-gray"><div class="wrap">
+  <h2 class="sec-title">연도별 운영 실적</h2>
+  <p class="sec-sub">초·중·고 진로체험 운영 횟수 (2025년 587회)</p>
+  <div class="chart" id="jbeChart"></div><div class="years" id="jbeYears"></div>
+</div></section>
+
+<section class="sec" style="padding-bottom:0"><div class="wrap">
+  <a class="sister" href="https://jbe.io.kr" target="_blank" rel="noopener">
+    <div><span class="tag">JBE전북교육 제휴 사이트</span><b>늘봄 · 돌봄 · 올봄 · 방과후 프로그램</b><span>학교 안 늘봄·돌봄·방과후 위탁 운영 안내는 jbe.io.kr에서 확인하세요.</span></div>
+    <em>jbe.io.kr 바로가기 →</em>
+  </a>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <div class="cta">
+    <div><h2>우리 학교 진로체험, 지금 신청하세요</h2><p>체험비와 일정은 신청 후 담당자가 안내드립니다. 꿈길 또는 전화 접수도 가능합니다.</p></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-primary" data-link="apply">체험 신청하기</a><a class="btn btn-ghost" href="tel:01029110637">📞 010-2911-0637</a></div>
+  </div>
+</div></section>
+
+<script>
+(function(){
+  /* ▼ 설정: 아임웹 페이지 주소에 맞게 바꾸세요 */
+  var PROGRAM_URL = '/programs';   // 프로그램 목록 페이지
+  var APPLY_URL   = '/apply';      // 체험 신청 페이지
+  var IMG_BASE    = 'https://kmh110712-ops.github.io/jbe-images/images/'; // 인증서·협약서 사진 폴더 (프로그램 사진과 같은 폴더)
+
+  var root = document.currentScript ? document.currentScript.parentNode : document;
+  root.querySelectorAll('[data-link]').forEach(function(a){
+    a.href = a.getAttribute('data-link') === 'apply' ? APPLY_URL : PROGRAM_URL;
+  });
+  root.querySelectorAll('[data-cat]').forEach(function(a){
+    var c = a.getAttribute('data-cat');
+    a.href = PROGRAM_URL + (c ? '?cat=' + encodeURIComponent(c) : '');
+  });
+  var lb = root.querySelector('#jbeLb');
+  root.querySelectorAll('[data-img]').forEach(function(im){
+    im.src = IMG_BASE + im.getAttribute('data-img');
+    if (!im.closest('.t-card')) return;
+    im.onclick = function(){ lb.querySelector('img').src = im.getAttribute('data-full') ? IMG_BASE + im.getAttribute('data-full') : im.src; lb.classList.add('open'); };
+  });
+  root.querySelectorAll('[data-mark]').forEach(function(m){
+    m.onerror = function(){ m.style.display = 'none'; };   // 인증마크 파일이 없으면 숨김
+    m.src = IMG_BASE + m.getAttribute('data-mark');
+  });
+  lb.onclick = function(){ lb.classList.remove('open'); };
+  var H = [[2016,54],[2017,73],[2018,89],[2019,105],[2020,85],[2021,92],[2022,240],[2023,535],[2024,546],[2025,587]];
+  var max = 600, ch = root.querySelector('#jbeChart'), yr = root.querySelector('#jbeYears');
+  H.forEach(function(r){
+    var d = document.createElement('div'); d.className = 'bar' + (r[0] === 2025 ? ' hi' : '');
+    d.innerHTML = '<b>' + r[1] + '</b><div style="height:' + (r[1] / max * 190) + 'px"></div>';
+    ch.appendChild(d);
+    var s = document.createElement('span'); s.textContent = r[0]; yr.appendChild(s);
+  });
+})();
+</script>
+</div>

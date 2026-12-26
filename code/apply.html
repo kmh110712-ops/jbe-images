@@ -1,0 +1,210 @@
+<!-- JBE전북교육 | 체험 신청서 코드 위젯 -->
+<div class="jbe jbe-apply" id="jbeApply">
+<style>
+.jbe{--navy:#1F3A5F;--blue:#2E75B6;--light:#E8F0F8;--gray:#F4F6F8;--line:#D5DEE8;--ink:#1F2933;--sub:#5B6573;--accent:#F2A93B;font-family:'Pretendard','Noto Sans KR','맑은 고딕',sans-serif;color:var(--ink);line-height:1.6;word-break:keep-all;box-sizing:border-box}
+.jbe *,.jbe *::before,.jbe *::after{box-sizing:border-box}
+.jbe a{color:inherit;text-decoration:none}
+.jbe .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.jbe .btn{display:inline-block;padding:13px 26px;border-radius:999px;font-weight:700;font-size:16px;cursor:pointer;border:2px solid transparent;transition:.2s}
+.jbe .btn-primary{background:var(--accent);color:#1F2933}
+.jbe .btn-primary:hover{filter:brightness(1.05);transform:translateY(-1px)}
+.jbe .btn-ghost{border-color:#fff;color:#fff}
+.jbe .btn-ghost:hover{background:rgba(255,255,255,.12)}
+.jbe .btn-navy{background:var(--navy);color:#fff}
+.jbe .sec{padding:72px 0}
+.jbe .sec-title{font-size:30px;font-weight:800;color:var(--navy);margin:0 0 8px;letter-spacing:-.5px}
+.jbe .sec-sub{color:var(--sub);margin:0 0 36px;font-size:16px}
+.jbe .tag{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--light);color:var(--blue)}
+@media(max-width:720px){.jbe .sec{padding:48px 0}.jbe .sec-title{font-size:24px}}
+
+.jbe-apply{padding:48px 0 80px;background:var(--gray)}
+.jbe-apply .wrap{max-width:900px}
+.jbe-apply .card{background:#fff;border-radius:18px;padding:28px 30px;margin-bottom:18px;box-shadow:0 2px 10px rgba(0,0,0,.04)}
+.jbe-apply .card h3{margin:0 0 18px;font-size:19px;color:var(--navy);display:flex;align-items:center;gap:10px}
+.jbe-apply .card h3 em{font-style:normal;background:var(--navy);color:#fff;border-radius:8px;font-size:13px;padding:3px 9px}
+.jbe-apply .row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.jbe-apply .row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+.jbe-apply label{display:block;font-size:14px;font-weight:700;color:var(--ink);margin-bottom:6px}
+.jbe-apply label i{color:#D64545;font-style:normal;margin-left:2px}
+.jbe-apply .f{margin-bottom:16px}
+.jbe-apply input[type=text],.jbe-apply input[type=tel],.jbe-apply input[type=email],.jbe-apply input[type=date],.jbe-apply input[type=number],.jbe-apply input[type=time],.jbe-apply select,.jbe-apply textarea{width:100%;padding:11px 13px;border:1.5px solid var(--line);border-radius:10px;font-size:15px;font-family:inherit;background:#fff;outline:none}
+.jbe-apply input:focus,.jbe-apply select:focus,.jbe-apply textarea:focus{border-color:var(--blue)}
+.jbe-apply .opts{display:flex;gap:8px;flex-wrap:wrap}
+.jbe-apply .opts label{font-weight:500;border:1.5px solid var(--line);border-radius:10px;padding:9px 14px;cursor:pointer;margin:0;font-size:14px;background:#fff}
+.jbe-apply .opts input{margin-right:6px;accent-color:var(--blue)}
+.jbe-apply .opts label:has(input:checked){border-color:var(--blue);background:var(--light);color:var(--navy)}
+.jbe-apply .hint{font-size:13px;color:var(--sub);margin-top:4px}
+.jbe-apply .slot{display:grid;grid-template-columns:1fr 1fr 1.2fr auto;gap:10px;align-items:end;margin-bottom:10px}
+.jbe-apply .mini{padding:9px 14px;border-radius:10px;border:1.5px solid var(--line);background:#fff;cursor:pointer;font-family:inherit;font-size:14px}
+.jbe-apply .mini.add{border-color:var(--blue);color:var(--blue);font-weight:700}
+.jbe-apply .tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+.jbe-apply table{border-collapse:collapse;width:100%;min-width:520px}
+.jbe-apply th,.jbe-apply td{border-bottom:1px solid var(--line);padding:8px 10px;font-size:14px;text-align:left}
+.jbe-apply th{background:var(--navy);color:#fff;font-weight:700;white-space:nowrap}
+.jbe-apply td:first-child{background:var(--light);font-weight:700;color:var(--navy);white-space:nowrap;width:90px}
+.jbe-apply td select{padding:8px 10px;font-size:14px}
+.jbe-apply .agree{background:var(--gray);border-radius:12px;padding:14px 16px;font-size:13px;color:var(--sub);margin-bottom:10px}
+.jbe-apply .check{display:flex;gap:8px;align-items:flex-start;font-size:14px;margin:8px 0;font-weight:500}
+.jbe-apply .submit{width:100%;padding:17px;font-size:17px;border:none}
+.jbe-apply .done{display:none;text-align:center;padding:60px 20px}
+.jbe-apply .done h2{color:var(--navy);font-size:26px;margin:12px 0 8px}
+.jbe-apply .err{color:#D64545;font-size:14px;margin-top:10px;display:none}
+@media(max-width:640px){.jbe-apply .row,.jbe-apply .row3{grid-template-columns:1fr}.jbe-apply .slot{grid-template-columns:1fr 1fr}.jbe-apply .card{padding:22px 18px}}
+</style>
+
+<div class="wrap">
+<form id="jbeForm" novalidate>
+  <h2 class="sec-title">진로체험 신청</h2>
+  <p class="sec-sub">신청 내용을 확인한 뒤 담당자가 연락드리고, 운영계획서를 보내드립니다.</p>
+
+  <div class="card"><h3><em>1</em>학교 정보</h3>
+    <div class="row">
+      <div class="f"><label>학교명<i>*</i></label><input type="text" name="school" required placeholder="예: 전주온빛초등학교"></div>
+      <div class="f"><label>학교급<i>*</i></label><div class="opts" data-name="level" data-req="1">
+        <label><input type="radio" name="level" value="초등">초등</label><label><input type="radio" name="level" value="중등">중등</label>
+        <label><input type="radio" name="level" value="고등">고등</label><label><input type="radio" name="level" value="특수">특수</label>
+        <label><input type="radio" name="level" value="기타 기관">기타 기관</label></div></div>
+    </div>
+    <div class="row3">
+      <div class="f"><label>담당 선생님<i>*</i></label><input type="text" name="teacher" required></div>
+      <div class="f"><label>연락처<i>*</i></label><input type="tel" name="phone" required placeholder="010-0000-0000"></div>
+      <div class="f"><label>이메일<i>*</i></label><input type="email" name="email" required></div>
+    </div>
+  </div>
+
+  <div class="card"><h3><em>2</em>운영 형태와 일정</h3>
+    <div class="f"><label>운영 유형<i>*</i></label><div class="opts" data-req="1">
+      <label><input type="radio" name="type" value="진로직업체험" checked>진로직업체험</label><label><input type="radio" name="type" value="캠프">캠프</label>
+      <label><input type="radio" name="type" value="자유학기제·동아리">자유학기제·동아리</label><label><input type="radio" name="type" value="연수">학부모·교직원 연수</label>
+      <label><input type="radio" name="type" value="진로박람회">진로박람회</label></div></div>
+    <div class="row">
+      <div class="f"><label>희망 날짜 (1지망)<i>*</i></label><input type="date" name="date1" required></div>
+      <div class="f"><label>희망 날짜 (2지망)</label><input type="date" name="date2"></div>
+    </div>
+    <div class="f"><label>차시<i>*</i></label><div class="opts" data-req="1">
+      <label><input type="radio" name="sessions" value="2차시" checked>2차시</label><label><input type="radio" name="sessions" value="3차시">3차시</label>
+      <label><input type="radio" name="sessions" value="4차시">4차시</label><label><input type="radio" name="sessions" value="6차시">6차시</label></div></div>
+    <div class="f"><label>운영 시간대<i>*</i></label>
+      <div id="jbeSlots"></div>
+      <button type="button" class="mini add" id="jbeAddSlot">+ 시간대 추가</button>
+      <div class="hint">같은 날 여러 번 운영하면 시간대를 추가하세요. (예: 1·2교시, 3·4교시)</div></div>
+  </div>
+
+  <div class="card"><h3><em>3</em>대상</h3>
+    <div class="row3">
+      <div class="f"><label>대상 학년<i>*</i></label><input type="text" name="grade" required placeholder="예: 5학년 / 1~3학년"></div>
+      <div class="f"><label>학급 수<i>*</i></label><input type="number" name="classes" id="jbeClasses" min="1" max="30" value="3" required></div>
+      <div class="f"><label>학급당 인원<i>*</i></label><input type="number" name="perClass" min="1" max="60" placeholder="예: 24" required></div>
+    </div>
+    <div class="f"><label>장소<i>*</i></label><div class="opts" data-req="1">
+      <label><input type="radio" name="place" value="각 반 교실" checked>각 반 교실</label><label><input type="radio" name="place" value="학년별 교실">학년별 교실</label>
+      <label><input type="radio" name="place" value="학교 지정 교실">학교 지정 교실</label><label><input type="radio" name="place" value="강당·체육관">강당·체육관</label></div></div>
+  </div>
+
+  <div class="card"><h3><em>4</em>학급별 프로그램 선택</h3>
+    <p class="hint" style="margin:-8px 0 14px">시간대마다 각 학급이 체험할 프로그램을 골라 주세요. 같은 프로그램을 여러 학급에 넣어도 됩니다.</p>
+    <div class="tbl-wrap"><table id="jbeTable"></table></div>
+    <div class="f" style="margin-top:16px"><label>요청 사항</label><textarea name="memo" rows="3" placeholder="예산, 꿈길 신청 여부, 학교 지정 결과보고서 양식 등"></textarea></div>
+  </div>
+
+  <div class="card"><h3><em>5</em>동의</h3>
+    <div class="agree">수집 항목: 학교명, 담당 선생님 성명·연락처·이메일 / 이용 목적: 진로체험 신청 접수, 운영계획서·결과보고서 발송 / 보유 기간: 운영 종료 후 1년. 동의하지 않을 수 있으나, 이 경우 신청이 접수되지 않습니다.</div>
+    <label class="check"><input type="checkbox" name="agreePrivacy" required> (필수) 개인정보 수집·이용에 동의합니다.</label>
+    <label class="check"><input type="checkbox" name="agreePhoto" required> (필수) 학생 활동 사진을 학교 제출용 결과보고서에 사용하는 것을 확인했습니다. 홈페이지 게시 사진은 학생 얼굴을 가려 사용합니다.</label>
+    <div class="err" id="jbeErr"></div>
+  </div>
+  <button type="submit" class="btn btn-primary submit" id="jbeSubmit">신청서 제출하기</button>
+</form>
+<div class="done" id="jbeDone"><div style="font-size:52px">✅</div><h2>신청이 접수되었습니다</h2>
+  <p>담당자가 확인 후 연락드리겠습니다. 급한 문의는 010-2911-0637로 연락 주세요.</p></div>
+</div>
+
+<script>
+(function(){
+  /* ▼ 설정: Google Apps Script 웹 앱 주소 (설치 안내 참고) */
+  var SCRIPT_URL = 'https://script.google.com/macros/s/YOUR_DEPLOYMENT_ID/exec';
+
+  var PROGRAMS = [["P001","공정무역가","ESD 지속가능발전교육"],["P002","기후행동가1 주물럭비누","ESD 지속가능발전교육"],["P003","기후행동가2 씨글래스","ESD 지속가능발전교육"],["P004","기후행동가3 친환경 바디워시","ESD 지속가능발전교육"],["P005","기후행동가4 친환경 샴푸","ESD 지속가능발전교육"],["P006","기후행동가5 친환경소재 테라리움","ESD 지속가능발전교육"],["P007","신재생에너지1 풍력발전기","4차산업·AI·공학"],["P008","신재생에너지2 태양광 전기자동차","4차산업·AI·공학"],["P009","신재생에너지3 수소자동차","4차산업·AI·공학"],["P010","AI 웹툰","4차산업·AI·공학"],["P011","AI 바이브코딩","4차산업·AI·공학"],["P012","AI 뮤지션","4차산업·AI·공학"],["P013","AI 무대연출","4차산업·AI·공학"],["P014","AI 메이커","4차산업·AI·공학"],["P015","코딩 디지털콘텐츠 크리에이터","4차산업·AI·공학"],["P016","코딩","4차산업·AI·공학"],["P017","로봇공학1 휴머로이드 AI알파미니로봇체험","4차산업·AI·공학"],["P018","로봇공학2 핑퐁로봇","4차산업·AI·공학"],["P019","로봇공학3,4 경주,거미로봇","4차산업·AI·공학"],["P020","로봇공학5 스네이크 로봇","4차산업·AI·공학"],["P021","로봇공학6,7 오리스쿠터, 이족보행로봇","4차산업·AI·공학"],["P022","인공지능","4차산업·AI·공학"],["P023","메타버스","4차산업·AI·공학"],["P024","항공공학","4차산업·AI·공학"],["P025","메카트로닉스","4차산업·AI·공학"],["P026","드론, 드론축구","4차산업·AI·공학"],["P027","3D펜 아트","4차산업·AI·공학"],["P028","자동차","4차산업·AI·공학"],["P029","AI자율주행자동차","4차산업·AI·공학"],["P030","의사","의학·바이오"],["P031","약사","의학·바이오"],["P032","제약연구원","의학·바이오"],["P033","치위생사","의학·바이오"],["P034","외과의(스킨봉합)","의학·바이오"],["P035","임상병리사","의학·바이오"],["P036","바이오 연구원","의학·바이오"],["P037","해부학연구원 멸치해부","의학·바이오"],["P038","해부학연구원 오징어해부","의학·바이오"],["P039","심장의","의학·바이오"],["P040","안과의","의학·바이오"],["P094","가정의학","의학·바이오"],["P041","빛,조명아티스트1,2","ART·공예·디자인"],["P042","테라리움1 화분","ART·공예·디자인"],["P043","테라리움2 행잉플랜테리어","ART·공예·디자인"],["P044","파티플래너","ART·공예·디자인"],["P045","플로리스트1 비누꽃다발","ART·공예·디자인"],["P046","플로리스트 리스","ART·공예·디자인"],["P047","레진아트(토탈공예)","ART·공예·디자인"],["P048","캐릭터디자인","ART·공예·디자인"],["P049","생활소품디자이너 모루인형","ART·공예·디자인"],["P050","생활소품디자이너 인공조형 테라리움","ART·공예·디자인"],["P051","우드플레이팅","ART·공예·디자인"],["P052","가죽공예","ART·공예·디자인"],["P053","도예가(도자기 공예)","ART·공예·디자인"],["P054","특수분장사","ART·공예·디자인"],["P055","네일아트","ART·공예·디자인"],["P056","목공미니어처","ART·공예·디자인"],["P057","파인아트","ART·공예·디자인"],["P058","과학수사(KCSI)","다양한 직업"],["P059","코스메틱","다양한 직업"],["P060","퍼퓸아티스트(조향사)1","다양한 직업"],["P061","퍼퓸아티스트(조향사)2","다양한 직업"],["P062","반려동물 전문가","다양한 직업"],["P063","문화재 연구원","다양한 직업"],["P064","마케팅 전문가","다양한 직업"],["P065","경영 전문가","다양한 직업"],["P066","경제 전문가","다양한 직업"],["P067","심리상담사","다양한 직업"],["P068","퍼스널컬러","다양한 직업"],["P069","스포츠 전문가","다양한 직업"],["P070","건축가","다양한 직업"],["P071","크리에이터","다양한 직업"],["P072","정리수납 전문가","다양한 직업"],["P073","AI 윤리 전문가","다양한 직업"],["P074","제과제빵사","다양한 직업"],["P075","요리사-샌드위치,크레미마요유부초밥","다양한 직업"],["P076","바리스타","다양한 직업"],["P077","파티시에 전문가1,2","다양한 직업"],["P078","쇼콜라티에1,2","다양한 직업"],["P079","AI 진로캠프","캠프"],["P080","AI 창직캠프","캠프"],["P081","리더십캠프","캠프"],["P082","진로캠프","캠프"],["P083","자기주도학습캠프","캠프"],["P084","신학기적응캠프","캠프"],["P085","비전캠프","캠프"],["P086","인성/의사소통캠프","캠프"],["P087","지속가능발전캠프","캠프"],["P088","고교학점제","캠프"],["P089","경제캠프","캠프"],["P090","다문화 체험","기타·연수"],["P091","진로 박람회 (학년별, 수준별 프로그램 구성)","기타·연수"],["P092","자유학기제/동아리 활동","기타·연수"],["P093","학부모/교직원 연수","기타·연수"]];
+  var $ = function(id){ return document.getElementById(id); };
+  var form = $('jbeForm'), slots = [], params = new URLSearchParams(location.search), pre = params.get('program');
+  var esc = function(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); };
+
+  var optionsHtml = (function(){
+    var g = {}, order = [];
+    PROGRAMS.forEach(function(p){ if (!g[p[2]]) { g[p[2]] = []; order.push(p[2]); } g[p[2]].push(p); });
+    return '<option value="">선택</option>' + order.map(function(c){
+      return '<optgroup label="' + esc(c) + '">' + g[c].map(function(p){ return '<option value="' + p[0] + '">' + esc(p[1]) + '</option>'; }).join('') + '</optgroup>';
+    }).join('');
+  })();
+
+  function addSlot(s){
+    slots.push(s || {start:'', end:'', period:''}); drawSlots(); drawTable();
+  }
+  function drawSlots(){
+    $('jbeSlots').innerHTML = slots.map(function(s, i){
+      return '<div class="slot" data-i="' + i + '"><div><label>시작</label><input type="time" data-k="start" value="' + s.start + '"></div>' +
+        '<div><label>종료</label><input type="time" data-k="end" value="' + s.end + '"></div>' +
+        '<div><label>교시</label><input type="text" data-k="period" placeholder="예: 1, 2교시" value="' + esc(s.period) + '"></div>' +
+        '<div>' + (slots.length > 1 ? '<button type="button" class="mini" data-del="' + i + '">삭제</button>' : '') + '</div></div>';
+    }).join('');
+    [].forEach.call($('jbeSlots').querySelectorAll('input'), function(inp){
+      inp.oninput = function(){ var i = +inp.closest('.slot').getAttribute('data-i'); slots[i][inp.getAttribute('data-k')] = inp.value; drawHead(); };
+    });
+    [].forEach.call($('jbeSlots').querySelectorAll('[data-del]'), function(b){
+      b.onclick = function(){ keep(); slots.splice(+b.getAttribute('data-del'), 1); drawSlots(); drawTable(); };
+    });
+  }
+  var picks = {};
+  function keep(){ [].forEach.call($('jbeTable').querySelectorAll('select'), function(s){ picks[s.name] = s.value; }); }
+  function label(s, i){ return (s.start && s.end) ? s.start + '~' + s.end : '시간대 ' + (i + 1); }
+  function drawHead(){ [].forEach.call($('jbeTable').querySelectorAll('th[data-i]'), function(th){ var i = +th.getAttribute('data-i'); th.textContent = label(slots[i], i); }); }
+  function drawTable(){
+    keep();
+    var n = Math.max(1, Math.min(30, +$('jbeClasses').value || 1));
+    var h = '<tr><th>학급</th>' + slots.map(function(s, i){ return '<th data-i="' + i + '">' + esc(label(s, i)) + '</th>'; }).join('') + '</tr>';
+    for (var c = 1; c <= n; c++) {
+      h += '<tr><td>' + c + '반</td>' + slots.map(function(s, i){ return '<td><select name="p_' + c + '_' + i + '">' + optionsHtml + '</select></td>'; }).join('') + '</tr>';
+    }
+    $('jbeTable').innerHTML = h;
+    [].forEach.call($('jbeTable').querySelectorAll('select'), function(s){
+      if (picks[s.name]) s.value = picks[s.name];
+      else if (pre && s.name === 'p_1_0') s.value = pre;
+    });
+  }
+  $('jbeAddSlot').onclick = function(){ keep(); addSlot(); };
+  $('jbeClasses').oninput = drawTable;
+  addSlot();
+
+  form.onsubmit = function(e){
+    e.preventDefault(); keep();
+    var err = $('jbeErr'); err.style.display = 'none';
+    var fd = new FormData(form), miss = [];
+    [].forEach.call(form.querySelectorAll('[required]'), function(el){
+      if ((el.type === 'checkbox' && !el.checked) || (el.type !== 'checkbox' && !el.value.trim())) miss.push(el);
+    });
+    if (!fd.get('level')) miss.push('학교급');
+    if (slots.some(function(s){ return !s.start || !s.end; })) miss.push('시간대');
+    var n = +$('jbeClasses').value || 1, rows = [];
+    for (var c = 1; c <= n; c++) {
+      rows.push({cls: c + '반', programs: slots.map(function(s, i){
+        var id = picks['p_' + c + '_' + i] || '';
+        var p = PROGRAMS.filter(function(x){ return x[0] === id; })[0];
+        return {slot: label(s, i), id: id, name: p ? p[1] : ''};
+      })});
+    }
+    if (rows.some(function(r){ return r.programs.some(function(p){ return !p.id; }); })) miss.push('학급별 프로그램');
+    if (miss.length) {
+      err.textContent = '필수 항목을 모두 입력해 주세요. (학교 정보, 일정, 시간대, 학급별 프로그램, 동의 항목)';
+      err.style.display = 'block'; return;
+    }
+    var data = {};
+    fd.forEach(function(v, k){ if (k.indexOf('p_') !== 0) data[k] = v; });
+    data.slots = slots; data.schedule = rows; data.submittedAt = new Date().toISOString();
+    var btn = $('jbeSubmit'); btn.disabled = true; btn.textContent = '제출 중...';
+    fetch(SCRIPT_URL, {method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify(data)})
+      .then(function(){ form.style.display = 'none'; $('jbeDone').style.display = 'block'; window.scrollTo(0, $('jbeApply').offsetTop); })
+      .catch(function(){ btn.disabled = false; btn.textContent = '신청서 제출하기'; err.textContent = '제출에 실패했습니다. 잠시 후 다시 시도하거나 010-2911-0637로 연락 주세요.'; err.style.display = 'block'; });
+  };
+})();
+</script>
+</div>
